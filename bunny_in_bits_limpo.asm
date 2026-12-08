@@ -1,11 +1,5 @@
-# =====================================================================================
-# BUNNY IN BITS [v17] - versão sem comentários (a versão comentada é o bunny_in_bits.asm)
-# MARS: Bitmap Display 1 x 1, 256 x 256, base 0x10040000 (heap) + Keyboard and Display MMIO Simulator
-# =====================================================================================
 
-# =====================================================================================
-# CONSTANTES (.eqv) DO AQUA PONG
-# =====================================================================================
+#Constantes aquapong
 .eqv ALT 184
 .eqv ALT_MAX 183
 .eqv RAQ_Y 164
@@ -86,9 +80,7 @@
 .eqv COR_AVISO 0XFF9090
 .eqv COR_LASER 0XFF0000
 
-# =====================================================================================
-# MACRO DO AQUA PONG
-# =====================================================================================
+#macro aquapong
 .macro cor_fundo (%dst, %endr)
 	li %dst, CEN_END
 	bge %endr, %dst, cf_buf
@@ -104,9 +96,7 @@ cf_buf:
 cf_fim:
 .end_macro
 
-# =====================================================================================
-# CONSTANTES (.eqv) GERAIS: MENUS, GUARDA-ROUPA E MODOS
-# =====================================================================================
+#constantes menus, guarda-roupa e modos
 .eqv MODO_AQUA 0
 .eqv MODO_BITFALL 1
 .eqv MODO_BOUNCE 2
@@ -117,17 +107,13 @@ cf_fim:
 .eqv COR_PAINEL 0x001830
 .eqv COR_TITULO 0xFF9EC4
 
-# =====================================================================================
-# CONSTANTES (.eqv) COMPARTILHADAS: BIT FALL + BUNNY BOUNCE
-# =====================================================================================
+#constantes bitfall e bunny bounce
 .eqv BX_RAQ_Y 158
 .eqv BX_COELHO_Y 159
 .eqv BX_JOG_H 18
 .eqv BX_CHAO_Y 176
 
-# =====================================================================================
-# CONSTANTES (.eqv) DO BIT FALL
-# =====================================================================================
+#constantes bitfall
 .eqv BF_RAQ_W 20
 .eqv BF_COR_RAQ 0x00FFFF
 .eqv BF_MET_TAM 6
@@ -147,9 +133,7 @@ cf_fim:
 .eqv COR_TIRO_BF 0xFFFF00
 .eqv BF_COR_MONTANHA 0x1F2078
 
-# =====================================================================================
-# CONSTANTES (.eqv) DO BUNNY BOUNCE
-# =====================================================================================
+#constantes bunny bounce
 .eqv BB_RAQ_W 30
 .eqv BB_COR_RAQ 0x7A4A22
 .eqv BB_COR_HUD 0x5A4630
@@ -174,9 +158,7 @@ cf_fim:
 
 .data
 
-# =====================================================================================
-# DADOS (.data) DO AQUA PONG
-# =====================================================================================
+##dados aquapong
 forma_3x3: .word 6, -4, 0, 4, -1028, -1024, -1020
 
 laser_est: .word 0
@@ -550,9 +532,7 @@ txt_menu_ini:  .byte 14, 10, 2, 13, -1
 pausa_buf: .space 41344
 .align 2
 
-# =====================================================================================
-# DADOS DO MENU DE OPÇÕES, ESCOLHA DE MODO E GUARDA-ROUPA
-# =====================================================================================
+#dados do menus, escolhas de modo e guarda-roupa
 memoria_ok: .word 0
 modo_atual: .word 0
 skin_atual: .word 0
@@ -570,9 +550,7 @@ mm_desc: .word txt_desc_bf, txt_desc_bb, txt_desc_aqua
 mm_desc_x: .word 78, 75, 69
 mm_modos: .word MODO_BITFALL, MODO_BOUNCE, MODO_AQUA
 
-# =====================================================================================
-# DADOS COMPARTILHADOS: BIT FALL + BUNNY BOUNCE
-# =====================================================================================
+#dados bunny bounce e bit fall
 bx_raq_x: .word 0
 bx_raq_w: .word 0
 bx_raq_cor: .word 0
@@ -580,9 +558,7 @@ bx_dir: .word 0
 bx_cor_hud: .word 0
 bx_t_quadro: .word 0
 
-# =====================================================================================
-# DADOS DO BIT FALL
-# =====================================================================================
+#dados do bit fall
 bf_tiro_end: .space 80
 bf_tiro_ativo: .space 80
 bf_met_x: .space 32
